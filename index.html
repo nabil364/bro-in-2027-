@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 2027, Bro 🤘</title>
+<meta name="claude:search" content="A rock-concert New Year greeting for a friend. Tap 2026 to roll it over to 2027, with a power chord, fireworks, a timeline and a letter.">
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#170b2e;--pink:#ff2e88;--yellow:#ffd60a;--cyan:#27e0ff;--paper:#fff6dc;--ink:#20123a}
+body{margin:0;background:var(--bg);color:var(--paper);font:17px/1.65 Rubik,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{max-width:600px;margin:auto;padding:0 20px;text-align:center}
+h1,h2,#year{font-family:'Metal Mania',Impact,fantasy;font-weight:400;line-height:1.1}
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+#year{font-size:clamp(90px,31vw,200px);background:none;border:0;color:var(--yellow);text-shadow:6px 6px 0 var(--pink);cursor:pointer;animation:beat 1s infinite}
+#year:focus-visible{outline:3px dashed var(--cyan)}
+@keyframes beat{15%{transform:scale(1.07) rotate(-2deg)}30%{transform:none}}
+.done #year{animation:slam .6s;color:var(--cyan)}
+@keyframes slam{from{transform:scale(2.4) rotate(12deg);opacity:0}}
+.shake{animation:shake .5s 3}
+@keyframes shake{25%{transform:translate(-7px,4px)}75%{transform:translate(7px,-4px)}}
+h1{font-size:clamp(34px,9vw,58px);margin:0;color:var(--paper)}
+#after{display:none}.done #after{display:block}
+ol{list-style:none;padding:0 0 0 30px;margin:20px 0 50px;text-align:left;border-left:5px solid var(--pink)}
+li{position:relative;margin:0 0 26px;opacity:0;transform:translateX(50px);transition:.6s}
+li.on{opacity:1;transform:none}
+li::before{content:"⚡";position:absolute;left:-46px;background:var(--bg);font-size:22px}
+li b{display:block;font:400 28px 'Metal Mania',Impact;color:var(--yellow)}
+article{background:var(--paper);color:var(--ink);padding:30px 24px;text-align:left;transform:rotate(-1.2deg);box-shadow:10px 10px 0 var(--pink);position:relative}
+article::before{content:"";position:absolute;top:-13px;left:38%;width:24%;height:27px;background:var(--cyan);opacity:.75;transform:rotate(3deg)}
+article h2{font-size:36px;margin:0}
+.hand{font-size:74px;margin:30px 0 0;animation:beat .7s infinite}
+.btn{font:700 16px Rubik,sans-serif;background:var(--yellow);color:var(--ink);border:0;padding:14px 22px;margin:10px 5px 60px;box-shadow:5px 5px 0 var(--cyan);cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<main>
+<section id="hero">
+<h1 id="head">Yo bro, tap the year 🎸</h1>
+<button id="year" aria-label="Start 2027">2026</button>
+<div id="sub">Turn your volume up first.</div>
+</section>
+<div id="after">
+<ol>
+<li><b>2026</b>The warm-up gig. Some songs hit, some strings broke, we kept playing.</li>
+<li><b>11:59 PM</b>Last chorus. Drop the stress, the bad days and the drama right here.</li>
+<li><b>12:00 AM</b>Boom! Fireworks, noise and a brand new setlist.</li>
+<li><b>2027</b>Headline tour. More money, more trips, more adda, more wins.</li>
+</ol>
+<article>
+<h2>Dear bro,</h2>
+<p>You wished me for 2027, so here is my reply, played loud.</p>
+<p>Thanks for being the guy who shows up, laughs at the bad jokes and still picks up the call. Not everyone gets a bro like that.</p>
+<p>In 2027 I hope your plans work, your pocket stays heavy, your family stays well and your sleep schedule somehow survives. If life gets noisy, call me and we'll make more noise than it.</p>
+<p>Stay xoss. Stay legendary.</p>
+<p><b>Happy New Year 2027! 🤘<br>Your bro</b></p>
+</article>
+<div class="hand">🤘</div>
+<button class="btn" id="boom">More fireworks</button>
+<button class="btn" id="riff">Play the riff again</button>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s),c=$('#c'),x=c.getContext('2d');
+let P=[],run=false,ac;
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+function burst(px=Math.random()*c.width,py=Math.random()*c.height*.6){
+ const h=Math.random()*360;
+ for(let i=0;i<70;i++){const a=Math.random()*7,v=Math.random()*6+1;P.push({x:px,y:py,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,h})}
+ if(!run){run=true;draw()}
+}
+function draw(){
+ x.clearRect(0,0,c.width,c.height);
+ P=P.filter(p=>p.l>0);
+ for(const p of P){p.x+=p.u;p.y+=p.v;p.v+=.07;p.u*=.98;p.l-=.013;x.fillStyle=`hsla(${p.h},100%,65%,${p.l})`;x.fillRect(p.x,p.y,4,4)}
+ if(P.length)requestAnimationFrame(draw);else run=false;
+}
+function show(n){for(let i=0;i<n;i++)setTimeout(burst,i*280)}
+function riff(){
+ try{
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const d=ac.createWaveShaper(),g=ac.createGain();
+  d.curve=Float32Array.from({length:256},(_,i)=>Math.tanh((i/128-1)*8));
+  g.gain.value=.12;d.connect(g).connect(ac.destination);
+  [[82,0,.2],[82,.25,.2],[98,.5,.3],[82,.85,.2],[110,1.1,.3],[123,1.45,1.3]].forEach(([f,t,len])=>{
+   [f,f*1.5,f*2].forEach(q=>{const o=ac.createOscillator(),e=ac.createGain(),s=ac.currentTime+t;
+    o.type='sawtooth';o.frequency.value=q;e.gain.setValueAtTime(.4,s);e.gain.exponentialRampToValueAtTime(.001,s+len);
+    o.connect(e).connect(d);o.start(s);o.stop(s+len)})})
+ }catch(e){}
+}
+$('#year').onclick=()=>{
+ if(document.body.classList.contains('done')){show(4);return}
+ riff();
+ const y=$('#year');let n=0;y.style.animation='none';
+ const t=setInterval(()=>{y.textContent=++n%2?'2027':'2026';
+  if(n<11)return;clearInterval(t);y.style.animation='';
+  document.body.classList.add('done','shake');
+  $('#head').textContent='Happy New Year, bro!';
+  $('#sub').textContent='Scroll down, there is a letter for you ↓';
+  show(10);
+  document.querySelectorAll('li').forEach((l,i)=>setTimeout(()=>l.classList.add('on'),600+i*700));
+  setTimeout(()=>document.body.classList.remove('shake'),1600);
+ },110);
+};
+$('#boom').onclick=()=>show(8);
+$('#riff').onclick=()=>{riff();show(3)};
+</script>
+</body></html>
